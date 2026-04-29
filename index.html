@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BOODUN 跨境电商全景调研报告</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:#f0f2f5; color:#1a1a2e; line-height:1.7; font-size:14px; }
+
+/* 封面 */
+.cover { background:linear-gradient(135deg,#0f2027 0%,#203a43 50%,#2c5364 100%); color:#fff; padding:70px 60px 60px; }
+.cover .tag { display:inline-block; background:#e53935; color:#fff; padding:3px 14px; border-radius:20px; font-size:11px; letter-spacing:2px; margin-bottom:18px; }
+.cover h1 { font-size:34px; font-weight:700; line-height:1.3; margin-bottom:10px; }
+.cover .sub { font-size:15px; color:rgba(255,255,255,0.6); margin-bottom:32px; }
+.cover-meta { display:flex; flex-wrap:wrap; gap:32px; }
+.cover-meta span { font-size:12px; color:rgba(255,255,255,0.45); }
+.cover-meta span strong { display:block; font-size:14px; color:rgba(255,255,255,0.9); margin-bottom:2px; }
+
+/* 目录 */
+.toc { background:#fff; margin:24px auto; max-width:1100px; border-radius:12px; padding:28px 36px; box-shadow:0 2px 12px rgba(0,0,0,0.07); }
+.toc h2 { font-size:16px; font-weight:700; margin-bottom:16px; color:#1a1a2e; }
+.toc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px 24px; }
+.toc-item { font-size:13px; color:#555; padding:4px 0; border-bottom:1px dashed #eee; }
+.toc-item span { color:#e53935; font-weight:600; margin-right:6px; }
+
+/* 主体 */
+.container { max-width:1100px; margin:0 auto; padding:0 24px 80px; }
+
+/* 章节标题 */
+.chapter { margin:40px 0 20px; }
+.chapter-header { display:flex; align-items:center; gap:14px; margin-bottom:6px; }
+.chapter-num { width:38px; height:38px; background:#e53935; color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:16px; flex-shrink:0; }
+.chapter-title { font-size:22px; font-weight:700; }
+.chapter-desc { font-size:13px; color:#888; padding-left:52px; }
+
+/* 卡片 */
+.card { background:#fff; border-radius:12px; padding:24px 28px; box-shadow:0 2px 10px rgba(0,0,0,0.06); margin-bottom:16px; }
+.card-title { font-size:15px; font-weight:700; color:#1a1a2e; margin-bottom:16px; padding-bottom:10px; border-bottom:2px solid #f0f2f5; display:flex; align-items:center; gap:8px; }
+.card-title .icon { font-size:18px; }
+
+/* 指标卡 */
+.kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-bottom:20px; }
+.kpi { background:#fff; border-radius:10px; padding:20px 16px; text-align:center; box-shadow:0 2px 10px rgba(0,0,0,0.06); border-top:3px solid #e53935; }
+.kpi .val { font-size:28px; font-weight:700; color:#e53935; line-height:1.2; }
+.kpi .lab { font-size:12px; color:#888; margin-top:5px; }
+
+/* 三列卡片 */
+.three-col { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+.two-col { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+
+/* 表格 */
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th { background:#f7f8fa; padding:9px 13px; text-align:left; font-size:11px; font-weight:700; color:#666; text-transform:uppercase; letter-spacing:0.4px; }
+td { padding:10px 13px; border-bottom:1px solid #f5f5f5; color:#333; vertical-align:top; }
+tr:last-child td { border-bottom:none; }
+tr:hover td { background:#fafbfc; }
+.num-cell { font-weight:600; color:#1a1a2e; }
+
+/* 标签 */
+.badge { display:inline-block; padding:2px 9px; border-radius:20px; font-size:11px; font-weight:600; white-space:nowrap; }
+.b-green { background:#e8f5e9; color:#2e7d32; }
+.b-red { background:#ffebee; color:#c62828; }
+.b-orange { background:#fff3e0; color:#e65100; }
+.b-blue { background:#e3f2fd; color:#1565c0; }
+.b-gray { background:#f3f4f6; color:#555; }
+
+/* 星级 */
+.stars { color:#f59e0b; }
+
+/* 要点列表 */
+.points { list-style:none; }
+.points li { padding:7px 0 7px 22px; position:relative; font-size:13px; color:#444; border-bottom:1px solid #f8f8f8; }
+.points li:last-child { border-bottom:none; }
+.points li::before { content:"▸"; position:absolute; left:0; color:#e53935; top:8px; font-size:11px; }
+.points li strong { color:#1a1a2e; }
+
+/* 提示框 */
+.tip { padding:14px 18px; border-radius:8px; margin-top:14px; font-size:13px; line-height:1.7; }
+.tip-blue { background:#e3f2fd; border-left:3px solid #1565c0; }
+.tip-green { background:#e8f5e9; border-left:3px solid #2e7d32; }
+.tip-orange { background:#fff3e0; border-left:3px solid #e65100; }
+.tip-red { background:#ffebee; border-left:3px solid #c62828; }
+
+/* 路线图 */
+.roadmap { display:grid; grid-template-columns:repeat(3,1fr); }
+.rm-step { background:#fff; padding:24px 20px; position:relative; box-shadow:0 2px 10px rgba(0,0,0,0.06); }
+.rm-step:first-child { border-radius:12px 0 0 12px; }
+.rm-step:last-child { border-radius:0 12px 12px 0; }
+.rm-step + .rm-step { border-left:1px solid #f0f2f5; }
+.rm-phase { font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; margin-bottom:8px; }
+.ph1 { color:#1565c0; } .ph2 { color:#e65100; } .ph3 { color:#2e7d32; }
+.rm-title { font-size:15px; font-weight:700; margin-bottom:10px; color:#1a1a2e; }
+.rm-desc { font-size:13px; color:#666; line-height:1.6; }
+
+/* 竞争强度点 */
+.dots { display:flex; gap:3px; }
+.dot { width:9px; height:9px; border-radius:50%; background:#e0e0e0; }
+.dot.on { background:#e53935; }
+
+/* 机会矩阵行 */
+.matrix-row { display:grid; grid-template-columns:160px 90px 1fr 130px; gap:14px; align-items:center; padding:13px 0; border-bottom:1px solid #f5f5f5; }
+.matrix-row:last-child { border-bottom:none; }
+.matrix-row.hdr { font-size:11px; font-weight:700; color:#999; text-transform:uppercase; padding-bottom:8px; }
+.mkt-name { font-weight:600; font-size:14px; }
+.mkt-sub { font-size:11px; color:#999; }
+.opp { font-size:12px; font-weight:700; padding:4px 12px; border-radius:20px; text-align:center; }
+.opp-h { background:#e8f5e9; color:#2e7d32; }
+.opp-m { background:#fff3e0; color:#e65100; }
+.opp-l { background:#ffebee; color:#c62828; }
+
+/* 利润框 */
+.profit-box { background:#fafbfc; border:1px solid #eee; border-radius:10px; padding:18px; }
+.profit-box h4 { font-size:13px; font-weight:600; color:#555; margin-bottom:12px; }
+.pline { display:flex; justify-content:space-between; font-size:13px; padding:5px 0; border-bottom:1px solid #f0f0f0; }
+.pline:last-child { border-bottom:none; font-weight:700; font-size:14px; color:#1a1a2e; margin-top:3px; }
+.neg { color:#e53935; } .pos { color:#2e7d32; }
+
+/* 进度条 */
+.bar-wrap { background:#f0f2f5; border-radius:4px; height:8px; flex:1; margin:0 10px; }
+.bar-fill { height:8px; border-radius:4px; background:#e53935; }
+
+/* footer */
+.footer { background:#1a1a2e; color:rgba(255,255,255,0.45); text-align:center; padding:24px; font-size:12px; }
+
+@media(max-width:768px){
+  .cover{ padding:40px 20px; }
+  .cover h1{ font-size:24px; }
+  .kpi-grid{ grid-template-columns:repeat(2,1fr); }
+  .three-col,.two-col{ grid-template-columns:1fr; }
+  .roadmap{ grid-template-columns:1fr; }
+  .rm-step:first-child{ border-radius:12px 12px 0 0; }
+  .rm-step:last-child{ border-radius:0 0 12px 12px; }
+  .rm-step+.rm-step{ border-left:none; border-top:1px solid #f0f2f5; }
+  .toc-grid{ grid-template-columns:1fr 1fr; }
+  .matrix-row{ grid-template-columns:1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+  <div class="tag">BOODUN 跨境电商全景调研</div>
+  <h1>BOODUN 骑行手套<br>跨境电商战略调研报告</h1>
+  <div class="sub">美国 Amazon · 越南 Shopee · 泰国 Shopee — 新手卖家入场全指南</div>
+  <div class="cover-meta">
+    <span><strong>调研日期</strong>2026年4月29日</span>
+    <span><strong>目标市场</strong>美国 / 越南 / 泰国</span>
+    <span><strong>目标平台</strong>Amazon · Shopee · Lazada</span>
+    <span><strong>产品成本</strong>¥60–100 / 双</span>
+    <span><strong>品牌身份</strong>BOODUN 海外授权代理</span>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- 目录 -->
+<div class="toc">
+  <h2>报告目录</h2>
+  <div class="toc-grid">
+    <div class="toc-item"><span>一</span>市场规模分析</div>
+    <div class="toc-item"><span>二</span>BOODUN 品牌现状</div>
+    <div class="toc-item"><span>三</span>竞品分析</div>
+    <div class="toc-item"><span>四</span>机会分析与选品建议</div>
+    <div class="toc-item"><span>五</span>开店注册指南</div>
+    <div class="toc-item"><span>六</span>平台流量逻辑</div>
+    <div class="toc-item"><span>七</span>新手期建议</div>
+    <div class="toc-item"><span>八</span>发货模式选择</div>
+    <div class="toc-item"><span>九</span>总结与行动路径</div>
+  </div>
+</div>
+
+<!-- 核心数据 -->
+<div class="kpi-grid">
+  <div class="kpi"><div class="val">1.12亿</div><div class="lab">美国骑行人口（2024）</div></div>
+  <div class="kpi"><div class="val">$21亿</div><div class="lab">美国自行车配件市场规模</div></div>
+  <div class="kpi"><div class="val">11.16%</div><div class="lab">越南自行车市场年增速</div></div>
+  <div class="kpi"><div class="val">17.03%</div><div class="lab">泰国自行车市场2029年增速</div></div>
+</div>
+
+<!-- 第一章 市场规模 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">1</div>
+    <div class="chapter-title">市场规模分析</div>
+  </div>
+  <div class="chapter-desc">美国 / 越南 / 泰国三国骑行人群、手套市场及配件品类需求</div>
+</div>
+
+<div class="three-col">
+  <div class="card">
+    <div class="card-title"><span class="icon">🇺🇸</span>美国市场</div>
+    <ul class="points">
+      <li><strong>骑行人口：</strong>2024年达 <strong>1.12亿人</strong>，占3岁以上人口35%，为历史最高</li>
+      <li><strong>增长趋势：</strong>2020年疫情驱动爆发，自行车销量同比翻倍；2024年青少年骑行率从49%回升至56%</li>
+      <li><strong>手套市场：</strong>美国自行车配件市场2023年 <strong>$21亿</strong>，CAGR 7.7%；手套属服装品类（占38%），为高频消耗品</li>
+      <li><strong>客单均价：</strong>主流区间 <strong>$12–$25</strong>，中位数约 $14–$20；专业款 $35–$55</li>
+    </ul>
+    <div class="tip tip-blue" style="margin-top:12px">全球骑行手套市场2023年 $53.1亿，预计2032年达 $106亿，CAGR 8.06%</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🇻🇳</span>越南市场</div>
+    <ul class="points">
+      <li><strong>骑行人口：</strong>约 <strong>300–500万人</strong>（主要为城市中产健身骑行），骑行渗透率不足1%</li>
+      <li><strong>增长趋势：</strong>自行车市场CAGR <strong>11.16%–13.42%</strong>（至2029年），健康意识和中产扩大为主驱动</li>
+      <li><strong>手套客单价：</strong>主流 <strong>VND 80,000–250,000</strong>（约 <strong>$3–$10</strong>）；进口品牌约 VND 150,000–200,000（约$6–$8）</li>
+      <li><strong>市场特点：</strong>摩托车文化主导，骑行仍属小众但增速快，以Shopee线上为主</li>
+    </ul>
+    <div class="tip tip-green" style="margin-top:12px">越南是东南亚骑行增速最快市场之一，BOODUN在越南几乎空白，先发优势明显</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🇹🇭</span>泰国市场</div>
+    <ul class="points">
+      <li><strong>骑行人口：</strong>活跃骑行人群约 <strong>150–300万人</strong>，曼谷中产周末组队骑行文化成熟</li>
+      <li><strong>增长趋势：</strong>自行车市场CAGR从2025年4.54%快速提升至2029年 <strong>17.03%</strong>，增速令人瞩目</li>
+      <li><strong>手套客单价：</strong>主流 <strong>THB 200–700</strong>（约 <strong>$5.5–$19</strong>）；消费力略高于越南</li>
+      <li><strong>市场特点：</strong>政府推广可持续交通，专用骑行道扩建，骑行旅游知名度上升</li>
+    </ul>
+    <div class="tip tip-green" style="margin-top:12px">泰国2029年预计达17%增速，是东南亚中长期最具潜力的骑行市场</div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">自行车配件品类需求分析（美国市场为主要参考）</div>
+  <div class="two-col">
+    <div>
+      <table>
+        <thead><tr><th>品类大类</th><th>占配件市场比重</th><th>代表产品</th></tr></thead>
+        <tbody>
+          <tr><td>零部件（Components）</td><td class="num-cell">约 62%</td><td>脚踏、鞍座、灯具、锁具、水壶架</td></tr>
+          <tr><td>服装（Apparel）</td><td class="num-cell">约 38%</td><td>手套、骑行服、骑行鞋、头盔</td></tr>
+        </tbody>
+      </table>
+      <table style="margin-top:12px">
+        <thead><tr><th>Amazon 实销热度排名</th><th>品类</th><th>特点</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge b-red">#1</span></td><td>灯具/照明</td><td>安全刚需，高频复购</td></tr>
+          <tr><td><span class="badge b-red">#2</span></td><td>头盔</td><td>强制合规，高客单价</td></tr>
+          <tr><td><span class="badge b-orange">#3</span></td><td><strong>手套 ← BOODUN</strong></td><td>舒适刚需，主流$12–$20</td></tr>
+          <tr><td><span class="badge b-orange">#4</span></td><td>锁具</td><td>防盗刚需</td></tr>
+          <tr><td><span class="badge b-blue">#5</span></td><td>车包/骑行包</td><td>出行配套</td></tr>
+          <tr><td><span class="badge b-blue">#6</span></td><td>码表/GPS</td><td>智能化升级</td></tr>
+          <tr><td><span class="badge b-gray">#7</span></td><td>脚踏</td><td>高磨损更换件</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <p style="font-size:13px;color:#555;margin-bottom:12px;">手套品类细分特点：</p>
+      <ul class="points">
+        <li><strong>全指手套</strong>占手套市场最大份额（约71%），适合秋冬及专业场景</li>
+        <li><strong>半指手套</strong>夏季市场受欢迎，透气性好，是 BOODUN 主力产品</li>
+        <li><strong>公路骑行手套</strong>为最大应用细分，山地（MTB）手套增速更快</li>
+        <li>线上销售渠道占比持续上升，亚马逊为美国首选平台</li>
+        <li>亚太市场（越南/泰国）以 Shopee 为主，价格敏感度高</li>
+        <li><strong>手套属于高频消耗品</strong>，使用一季后往往需要更换，复购潜力好</li>
+      </ul>
+      <div class="tip tip-blue">手套在配件市场处于 TOP3 热销品类，入门门槛低、决策路径短，是新手卖家最适合的切入品类之一</div>
+    </div>
+  </div>
+</div>
+
+<!-- 第二章 BOODUN品牌现状 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">2</div>
+    <div class="chapter-title">BOODUN 品牌现状分析</div>
+  </div>
+  <div class="chapter-desc">近1年三国销售情况、主要SKU及运营现状</div>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="icon">🇺🇸</span>美国站（Amazon.com）在售产品</div>
+  <table>
+    <thead><tr><th>产品名称 / 型号</th><th>ASIN</th><th>售价</th><th>评分</th><th>评价数</th><th>主卖家</th><th>状态</th></tr></thead>
+    <tbody>
+      <tr style="background:#fff8f8">
+        <td><strong>B-001 泡沫垫半指款</strong> <span class="badge b-red">主力款</span></td>
+        <td style="font-family:monospace;font-size:11px">B016GL454I</td>
+        <td class="num-cell">$17.99</td>
+        <td><span class="stars">★★★★★</span> 4.5</td>
+        <td class="num-cell">1,149</td>
+        <td>SPORTS CLUB 2018</td>
+        <td><span class="badge b-green">FBA在售</span></td>
+      </tr>
+      <tr>
+        <td>凝胶垫半指款</td>
+        <td style="font-family:monospace;font-size:11px">B01DTV466A</td>
+        <td>$17.99</td>
+        <td><span class="stars">★★★★★</span> 4.6</td>
+        <td>478</td>
+        <td>第三方</td>
+        <td><span class="badge b-orange">无购物车</span></td>
+      </tr>
+      <tr>
+        <td>普通半指款（多色）</td>
+        <td style="font-family:monospace;font-size:11px">B01CNM3YO6</td>
+        <td>$17.99</td>
+        <td><span class="stars">★★★★★</span> 4.6</td>
+        <td>40</td>
+        <td>第三方</td>
+        <td><span class="badge b-green">在售</span></td>
+      </tr>
+      <tr>
+        <td>全指触控款</td>
+        <td style="font-family:monospace;font-size:11px">B0BRQ52LL8</td>
+        <td>$29.99</td>
+        <td><span class="stars">★★★★</span> 4.3</td>
+        <td>14</td>
+        <td>FBA</td>
+        <td><span class="badge b-green">在售</span></td>
+      </tr>
+      <tr>
+        <td>2021新款系列</td>
+        <td style="font-family:monospace;font-size:11px">B097B45RLV等</td>
+        <td>—</td>
+        <td>—</td>
+        <td>—</td>
+        <td>BOODUN官方</td>
+        <td><span class="badge b-red">全部缺货</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="two-col" style="margin-top:16px">
+    <div>
+      <p style="font-size:12px;font-weight:700;color:#666;margin-bottom:8px">买家好评核心（B-001款）</p>
+      <ul class="points">
+        <li>✅ <strong>性价比高</strong>：$17.99 物超所值</li>
+        <li>✅ <strong>减震泡沫垫效果好</strong>：适合30–100英里长途</li>
+        <li>✅ <strong>脱手拉环设计</strong>：独特细节获高度好评</li>
+        <li>✅ <strong>拇指擦汗布</strong>：实用功能加分</li>
+      </ul>
+    </div>
+    <div>
+      <p style="font-size:12px;font-weight:700;color:#666;margin-bottom:8px">主要投诉（可差异化改善）</p>
+      <ul class="points">
+        <li>⚠️ <strong>尺码偏小</strong>：最集中投诉，建议买大一码</li>
+        <li>⚠️ <strong>尺码说明不清</strong>：测量位置不明确</li>
+        <li>⚠️ 泡沫垫厚度部分用户觉得不够</li>
+      </ul>
+      <div class="tip tip-orange">主卖家 SPORTS CLUB 2018 与你拿货模式相同，<strong>非品牌官方</strong>，你可以同等竞争</div>
+    </div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-title"><span class="icon">🇻🇳</span>越南 Shopee 现状</div>
+    <ul class="points">
+      <li>BOODUN 在越南 Shopee 几乎<strong>没有独立品牌运营</strong></li>
+      <li>搜索结果以 X-Tiger、Rockbros、ZDK、WEST BIKING 等竞品为主</li>
+      <li>越南价格区间：VND 54,900–219,149（约¥15–60）</li>
+      <li>BOODUN 基本是<strong>空白市场</strong>，先入者可快速占位</li>
+      <li>越南骑行手套搜索量持续上升，Shopee 为主要购买渠道</li>
+    </ul>
+    <div class="tip tip-green">越南是三个目标市场中竞争最弱的，BOODUN品牌几乎零存在感，你进入即是领先者</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🇹🇭</span>泰国 Shopee 现状</div>
+    <ul class="points">
+      <li>泰国 Shopee 骑行手套以低价防晒/通勤款为主（THB 4–137）</li>
+      <li>主要品牌：Rockbros、SOLOEVER、WEST BIKING、SHIMANO</li>
+      <li>BOODUN 在泰国 Shopee <strong>几乎无独立 listing</strong></li>
+      <li>泰国骑行专业化程度比越南更高，有一定中高端需求</li>
+      <li>曼谷骑行俱乐部文化活跃，KOL 营销潜力大</li>
+    </ul>
+    <div class="tip tip-green">泰国中产骑行客单价接受度更高（THB 500–700 约$14–19），BOODUN定价区间吻合</div>
+  </div>
+</div>
+
+<!-- 第三章 竞品分析 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">3</div>
+    <div class="chapter-title">竞品分析</div>
+  </div>
+  <div class="chapter-desc">三个市场骑行手套主要竞争品牌及销售数据</div>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="icon">🇺🇸</span>亚马逊美国站 — 骑行手套 TOP 竞品</div>
+  <table>
+    <thead><tr><th>排名</th><th>品牌</th><th>代表产品</th><th>价格</th><th>评价数</th><th>评分</th><th>定位</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge b-red">#1</span></td><td><strong>MOREOK</strong></td><td>5MM凝胶垫半指手套</td><td>$19.99</td><td class="num-cell">8,195</td><td><span class="stars">★★★★★</span>4.7</td><td><span class="badge b-red">最强竞品</span></td></tr>
+      <tr><td><span class="badge b-red">#2</span></td><td><strong>ATERCEL</strong></td><td>健身/骑行多用途手套</td><td>$11.86</td><td class="num-cell">45,000+</td><td><span class="stars">★★★★★</span>4.6</td><td><span class="badge b-red">评论王者</span></td></tr>
+      <tr><td><span class="badge b-orange">#3</span></td><td><strong>Tanluhu</strong></td><td>山地/公路通用半指</td><td>$14.24</td><td class="num-cell">4,714</td><td><span class="stars">★★★★★</span>4.6</td><td><span class="badge b-orange">性价比</span></td></tr>
+      <tr><td><span class="badge b-orange">#4</span></td><td><strong>ROCKBROS</strong></td><td>透气凝胶垫触屏手套</td><td>$16.99</td><td class="num-cell">689</td><td><span class="stars">★★★★</span>4.4</td><td><span class="badge b-blue">品牌知名</span></td></tr>
+      <tr><td><span class="badge b-orange">#5</span></td><td><strong>Unigear</strong></td><td>轻质跑步/骑行手套</td><td>$14.99</td><td class="num-cell">7,471</td><td><span class="stars">★★★★</span>4.4</td><td><span class="badge b-orange">多场景</span></td></tr>
+      <tr><td><span class="badge b-blue">#6</span></td><td><strong>KEMIMOTO</strong></td><td>战术摩托/骑行手套</td><td>$22.99</td><td class="num-cell">8,932</td><td><span class="stars">★★★★★</span>4.5</td><td><span class="badge b-blue">摩托跨界</span></td></tr>
+      <tr><td><span class="badge b-blue">#7</span></td><td><strong>Giro</strong></td><td>Jag男式公路手套</td><td>$24.97</td><td class="num-cell">1,204</td><td><span class="stars">★★★★★</span>4.5</td><td><span class="badge b-gray">专业品牌</span></td></tr>
+      <tr><td><span class="badge b-gray">#8</span></td><td><strong>Castelli</strong></td><td>Arenberg Gel 2</td><td>$55.00</td><td class="num-cell">1,031</td><td><span class="stars">★★★★</span>4.3</td><td><span class="badge b-gray">高端专业</span></td></tr>
+      <tr><td><span class="badge b-gray">#9</span></td><td><strong>Pearl Izumi</strong></td><td>Elite凝胶衬垫手套</td><td>$45.00</td><td class="num-cell">869</td><td><span class="stars">★★★★</span>4.0</td><td><span class="badge b-gray">日本专业</span></td></tr>
+      <tr style="background:#fff8f8"><td>参考</td><td><strong>BOODUN</strong></td><td>B-001泡沫垫半指</td><td>$17.99</td><td class="num-cell">1,149</td><td><span class="stars">★★★★★</span>4.5</td><td><span class="badge b-blue">代理机会</span></td></tr>
+    </tbody>
+  </table>
+  <div class="tip tip-orange" style="margin-top:12px">⚠️ 美国竞争激烈：ATERCEL 评价数超 4.5万，MOREOK 也有 8000+，新进入者需差异化策略（专注细分款式、解决尺码问题）</div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-title"><span class="icon">🇻🇳</span>越南 Shopee — 骑行手套主要品牌</div>
+    <table>
+      <thead><tr><th>品牌</th><th>价格（VND）</th><th>评分</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rockbros</strong> <span class="badge b-red">领导者</span></td><td>181,355–219,149</td><td><span class="stars">★★★★★</span>4.9</td><td>专业骑行，本土化好</td></tr>
+        <tr><td><strong>X-Tiger</strong></td><td>137,500–172,601</td><td><span class="stars">★★★★★</span>4.8–4.9</td><td>MTB专业款，减震好</td></tr>
+        <tr><td><strong>ZDK</strong></td><td>60,000</td><td><span class="stars">★★★★★</span>5.0</td><td>本土品牌，极低价</td></tr>
+        <tr><td><strong>WEST BIKING</strong></td><td>79,000</td><td><span class="stars">★★★★★</span>4.8</td><td>防晒通勤款</td></tr>
+        <tr><td><strong>Gtubike</strong></td><td>109,647–136,780</td><td><span class="stars">★★★★★</span>4.8–4.9</td><td>专业骑行，Overseas发货</td></tr>
+        <tr><td><strong>Aolikes</strong></td><td>179,000</td><td><span class="stars">★★★★★</span>4.9</td><td>健身/骑行两用</td></tr>
+        <tr style="background:#fff8f8"><td><strong>BOODUN</strong></td><td>—</td><td>—</td><td><span class="badge b-green">几乎空白</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🇹🇭</span>泰国 Shopee — 骑行手套主要品牌</div>
+    <table>
+      <thead><tr><th>品牌</th><th>价格（THB）</th><th>评分</th><th>特点</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Rockbros</strong> <span class="badge b-red">领导者</span></td><td>200–500</td><td><span class="stars">★★★★★</span>4.8+</td><td>专业骑行，品牌强</td></tr>
+        <tr><td><strong>SOLOEVER</strong></td><td>150–400</td><td><span class="stars">★★★★★</span>4.8</td><td>中低价，量大</td></tr>
+        <tr><td><strong>WEST BIKING</strong></td><td>79–200</td><td><span class="stars">★★★★★</span>4.8</td><td>防晒通勤款</td></tr>
+        <tr><td><strong>SHIMANO</strong></td><td>500–1200</td><td><span class="stars">★★★★★</span>4.7+</td><td>专业品牌，高端</td></tr>
+        <tr><td><strong>无名/白牌</strong></td><td>4–70</td><td><span class="stars">★★★★★</span>4.9</td><td>低价通勤防晒款</td></tr>
+        <tr style="background:#fff8f8"><td><strong>BOODUN</strong></td><td>—</td><td>—</td><td><span class="badge b-green">几乎空白</span></td></tr>
+      </tbody>
+    </table>
+    <div class="tip tip-blue" style="margin-top:10px">泰国中高端骑行手套（THB 400–800）是 BOODUN 的最佳切入区间，竞争明显少于美国</div>
+  </div>
+</div>
+
+<!-- 第四章 机会分析 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">4</div>
+    <div class="chapter-title">机会分析与选品建议</div>
+  </div>
+  <div class="chapter-desc">50% 利润率条件下的切入策略 & BOODUN 最有潜力产品</div>
+</div>
+
+<div class="card">
+  <div class="card-title">50% 利润率条件下，从什么产品切入？</div>
+  <div class="two-col">
+    <div>
+      <p style="font-size:13px;color:#555;margin-bottom:12px;line-height:1.7">以 50% 利润率倒推定价逻辑（扣除平台佣金、物流后净利润/售价 = 50%）：</p>
+      <table>
+        <thead><tr><th>拿货成本</th><th>目标售价（亚马逊）</th><th>是否可行</th></tr></thead>
+        <tbody>
+          <tr><td>¥60（约$8.5）</td><td>需售 $28+ 才达50%净利</td><td><span class="badge b-orange">难，竞争在$17–20</span></td></tr>
+          <tr><td>¥70（约$9.7）</td><td>需售 $32+ 才达50%净利</td><td><span class="badge b-red">极难，超出主流价带</span></td></tr>
+          <tr><td>¥60（约$8.5）</td><td>越南/泰国售 $8–10</td><td><span class="badge b-green">可行，平台费用更低</span></td></tr>
+        </tbody>
+      </table>
+      <div class="tip tip-orange" style="margin-top:12px"><strong>建议调整理解：</strong>亚马逊美国站实际净利润率约 20–35%，强行追求50%会让售价超出竞争区间。建议以<strong>毛利率50%</strong>（售价-货品成本）为目标，净利润率目标设为25–30%更合理。</div>
+    </div>
+    <div>
+      <p style="font-size:13px;font-weight:700;color:#1a1a2e;margin-bottom:10px">在现有产品线中优先切入：</p>
+      <ul class="points">
+        <li>✅ <strong>凝胶垫半指款（¥60–70）</strong>：拿货成本低，定价可到$17.99–$19.99，评分4.6但评价只有478条，有追赶空间</li>
+        <li>✅ <strong>夏季轻薄防晒半指款</strong>：越南/泰国高温市场刚需，拿货成本低，定价VND 150,000–200,000/THB 350–500 均有利润</li>
+        <li>✅ <strong>儿童骑行手套</strong>：竞品少，美国亚马逊几乎没有 BOODUN 儿童款，家长决策路径短，差评少</li>
+        <li>⚠️ <strong>B-001泡沫垫款（¥80+）</strong>：虽是主力款，但主卖家SPORTS CLUB 2018评价1149条，正面竞争压力大，建议作为第二波</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-title">BOODUN 有潜力产品盘点</div>
+  <table>
+    <thead><tr><th>产品类型</th><th>目标市场</th><th>切入理由</th><th>潜力评级</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>凝胶垫半指骑行手套</strong><br><span style="font-size:11px;color:#888">B01DTV466A（现有款）</span></td>
+        <td>🇺🇸 美国</td>
+        <td>评分4.6高于主力款，但评价数只有478，无Buy Box，运营空间大；解决尺码问题可差异化</td>
+        <td><span class="badge b-red">⭐⭐⭐⭐⭐ 最高</span></td>
+      </tr>
+      <tr>
+        <td><strong>夏季防晒半指手套</strong><br><span style="font-size:11px;color:#888">轻薄透气款</span></td>
+        <td>🇻🇳🇹🇭 越南/泰国</td>
+        <td>热带气候刚需，现有市场空白，拿货成本低（约¥60），Shopee免佣期内可低风险测款</td>
+        <td><span class="badge b-red">⭐⭐⭐⭐⭐ 最高</span></td>
+      </tr>
+      <tr>
+        <td><strong>全指触控骑行手套</strong><br><span style="font-size:11px;color:#888">B0BRQ52LL8（现有款）</span></td>
+        <td>🇺🇸 美国</td>
+        <td>售价$29.99利润空间更大，评价数仅14条起步阶段，秋冬季节需求强，竞争相对较少</td>
+        <td><span class="badge b-orange">⭐⭐⭐⭐ 高</span></td>
+      </tr>
+      <tr>
+        <td><strong>儿童骑行手套</strong></td>
+        <td>🇺🇸🇻🇳🇹🇭 三国</td>
+        <td>竞品极少，BOODUN有儿童款产线，家长对品牌信任度要求高，品牌授权是优势</td>
+        <td><span class="badge b-orange">⭐⭐⭐⭐ 高</span></td>
+      </tr>
+      <tr>
+        <td><strong>骑行锁鞋</strong></td>
+        <td>🇺🇸 美国</td>
+        <td>BOODUN有锁鞋产品线，客单价高（$40–80），品牌背书重要，适合中后期扩品</td>
+        <td><span class="badge b-blue">⭐⭐⭐ 中期</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="tip tip-green" style="margin-top:12px">💡 核心差异化策略：在每个产品 listing 中主动说明「建议购买大一码」并配清晰尺码对照图——这是现有卖家最集中的投诉痛点，一个细节就能显著降低退货、提升好评</div>
+</div>
+
+<!-- 第五章 开店指南 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">5</div>
+    <div class="chapter-title">开店注册指南</div>
+  </div>
+  <div class="chapter-desc">三大平台注册要求、材料清单、费用结构</div>
+</div>
+
+<div class="three-col">
+  <div class="card">
+    <div class="card-title"><span class="icon">📦</span>亚马逊美国站</div>
+    <p style="font-size:12px;font-weight:700;color:#e53935;margin-bottom:8px">注册地址：gs.amazon.cn</p>
+    <p style="font-size:12px;font-weight:700;color:#555;margin-bottom:6px">必备材料：</p>
+    <ul class="points">
+      <li>企业营业执照（个体工商户可）</li>
+      <li>法定代表人身份证正反面</li>
+      <li>企业银行账户 或 Payoneer/WorldFirst</li>
+      <li>双币信用卡（支付月费）</li>
+      <li>企业邮箱 + 有效手机号</li>
+      <li>W-8BEN 税务表格</li>
+      <li>BOODUN 品牌授权书（用于品牌注册）</li>
+    </ul>
+    <div style="margin-top:12px;background:#f7f8fa;border-radius:8px;padding:12px">
+      <p style="font-size:12px;font-weight:700;color:#555;margin-bottom:6px">费用结构：</p>
+      <div class="pline"><span>注册费</span><span class="pos">$0</span></div>
+      <div class="pline"><span>月服务费（专业卖家）</span><span class="neg">$39.99/月</span></div>
+      <div class="pline"><span>销售佣金（手套类）</span><span class="neg">约15%</span></div>
+      <div class="pline"><span>FBA配送费（小件）</span><span class="neg">$3.44–4.10/件</span></div>
+    </div>
+    <div class="tip tip-blue" style="margin-top:10px">强烈建议注册后立即申请 <strong>Brand Registry</strong>（品牌注册），解锁 A+ 页面、品牌广告、Vine 评论等工具；新卖家前 $50,000 销售额享10%返还</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🛒</span>Shopee 越南/泰国站</div>
+    <p style="font-size:12px;font-weight:700;color:#e53935;margin-bottom:8px">注册地址：shopee.cn（跨境卖家）</p>
+    <p style="font-size:12px;font-weight:700;color:#555;margin-bottom:6px">必备材料：</p>
+    <ul class="points">
+      <li>中国大陆合法注册公司营业执照</li>
+      <li>法人身份证件</li>
+      <li>PingPong / 连连支付 / Airwallex 收款账户</li>
+      <li>电商运营经验证明（淘宝/拼多多店铺链接）</li>
+      <li>BOODUN 品牌授权书（销售品牌商品必须）</li>
+    </ul>
+    <div style="margin-top:12px;background:#f7f8fa;border-radius:8px;padding:12px">
+      <p style="font-size:12px;font-weight:700;color:#555;margin-bottom:6px">费用结构（2026年1月新政）：</p>
+      <div class="pline"><span>注册费</span><span class="pos">$0</span></div>
+      <div class="pline"><span>月服务费</span><span class="pos">$0</span></div>
+      <div class="pline"><span>前3个月免佣（≤500单/月）</span><span class="pos">0%</span></div>
+      <div class="pline"><span>正常佣金（越南站）</span><span class="neg">15.33%</span></div>
+      <div class="pline"><span>正常佣金（泰国站）</span><span class="neg">18.19–20.33%</span></div>
+    </div>
+    <div class="tip tip-green" style="margin-top:10px">🎁 <strong>2026年新政重大利好</strong>：前3个月每月500单以内免基础交易佣金，利用免佣期低风险测款</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🏪</span>Lazada 越南/泰国站</div>
+    <p style="font-size:12px;font-weight:700;color:#e53935;margin-bottom:8px">注册地址：lazada.cn（跨境卖家）</p>
+    <p style="font-size:12px;font-weight:700;color:#555;margin-bottom:6px">必备材料：</p>
+    <ul class="points">
+      <li>中国营业执照</li>
+      <li>法人身份证件</li>
+      <li>品牌注册证书或授权书（LazMall必须）</li>
+      <li>银行账户或支付宝</li>
+      <li>产品合规文件 + 产品图片</li>
+    </ul>
+    <div style="margin-top:12px;background:#f7f8fa;border-radius:8px;padding:12px">
+      <p style="font-size:12px;font-weight:700;color:#555;margin-bottom:6px">费用结构：</p>
+      <div class="pline"><span>注册费</span><span class="pos">$0</span></div>
+      <div class="pline"><span>月度订阅费</span><span class="pos">$0</span></div>
+      <div class="pline"><span>佣金（比Shopee低）</span><span class="neg">1–6%</span></div>
+      <div class="pline"><span>交易手续费</span><span class="neg">约1–2%</span></div>
+    </div>
+    <div class="tip tip-blue" style="margin-top:10px">有 BOODUN 品牌授权，强烈建议申请 <strong>LazMall 品牌旗舰店</strong>，获得专属标识和更高搜索权重；且Lazada佣金远低于Shopee</div>
+  </div>
+</div>
+
+<!-- 第六章 流量逻辑 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">6</div>
+    <div class="chapter-title">三平台流量分配逻辑</div>
+  </div>
+  <div class="chapter-desc">各平台算法机制、搜索排名核心因素</div>
+</div>
+
+<div class="three-col">
+  <div class="card">
+    <div class="card-title"><span class="icon">📦</span>亚马逊（A10 + AI算法）</div>
+    <ul class="points">
+      <li><strong>第1位：转化率与销售表现</strong>——点击转化率、加购率是最核心指标</li>
+      <li><strong>第2位：评论质量与数量</strong>——评分高、评论多且真实，权重高</li>
+      <li><strong>第3位：FBA 标识</strong>——Prime 标签显著影响排名，FBA远优于自发货</li>
+      <li><strong>第4位：Listing完整度</strong>——标题、五点描述、关键词需高度相关</li>
+      <li><strong>第5位：广告投放</strong>——SP广告直接影响排名位置</li>
+      <li><strong>第6位：账户健康度</strong>——纠纷率、迟发率等长期指标</li>
+    </ul>
+    <div class="tip tip-orange">2026年 AI 升级：用"场景化语言"描述产品，方便 Rufus AI 在购物对比中推荐；结构化信息比参数堆砌更有效</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🛒</span>Shopee（店铺权重体系）</div>
+    <ul class="points">
+      <li><strong>本土店 vs 跨境店</strong>：本土店搜索权重高20–30%（你是跨境店，需注意）</li>
+      <li><strong>店铺综合评分</strong>：回复率、发货时效、纠纷率、好评率综合计算</li>
+      <li><strong>近期销量与转化率</strong>：成交量直接影响排名</li>
+      <li><strong>标题关键词匹配</strong>：公式"核心词+属性词+场景词"，如"BOODUN骑行手套 防滑减震 男女通用"</li>
+      <li><strong>商品新鲜度</strong>：鼓励持续上新，定期修改</li>
+      <li><strong>参与活动</strong>：报名闪购（Flash Sale）可获额外曝光</li>
+    </ul>
+    <div class="tip tip-blue">CPC关键词广告新品期建议广泛匹配，出价约类目均价的80%；参与节日大促是新店爆单关键</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🏪</span>Lazada（三步排序机制）</div>
+    <ul class="points">
+      <li><strong>第一步：建立商品数据库</strong>——信息完整、真实才有资格入库参与排名</li>
+      <li><strong>第二步：需求匹配</strong>——根据买家历史行为推断意图，商品与搜索词相关度</li>
+      <li><strong>第三步：综合排名</strong>——转化能力 + 卖家服务质量两大核心</li>
+      <li><strong>LazMall 专属加权</strong>：品牌旗舰店商品搜索权重显著更高</li>
+      <li><strong>官方物流加权</strong>：使用 LGS（Lazada Global Shipping）可获流量倾斜</li>
+      <li><strong>大促活动</strong>：6.6、9.9、11.11、12.12流量极度集中</li>
+    </ul>
+    <div class="tip tip-green">Lazada 佣金低（1–6%）且算法透明，有品牌授权申请LazMall是最大竞争优势</div>
+  </div>
+</div>
+
+<!-- 第七章 新手期 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">7</div>
+    <div class="chapter-title">新手期要求与过新手期建议</div>
+  </div>
+</div>
+
+<div class="three-col">
+  <div class="card">
+    <div class="card-title"><span class="icon">📦</span>亚马逊新卖家黄金 90 天</div>
+    <div style="background:#fff3e0;border-radius:8px;padding:12px;margin-bottom:12px;font-size:13px">
+      使用系列工具的新卖家：首单比其他卖家快1个月，全年销量约为其他卖家<strong>10倍</strong>，第二年约<strong>15倍</strong>
+    </div>
+    <p style="font-size:12px;font-weight:700;color:#555;margin-bottom:8px">三阶段行动：</p>
+    <ul class="points">
+      <li><strong>第1月：打基础</strong> — 申请Brand Registry、FBA入库、完善Listing（A+页面）、使用Vine计划获取首批30条评论</li>
+      <li><strong>第2月：谋全局</strong> — 开启SP广告、设置优惠券、分析数据优化出价</li>
+      <li><strong>第3月：展实力</strong> — 报名秒杀活动、持续优化Listing</li>
+    </ul>
+    <div class="tip tip-red">⚠️ 2026年亚马逊审核更严：确保所有材料真实一致，严禁关联账户，BOODUN授权书须为原件</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🛒</span>Shopee 孵化器 90 天考核</div>
+    <table style="margin-bottom:12px">
+      <thead><tr><th>考核指标</th><th>要求标准</th></tr></thead>
+      <tbody>
+        <tr><td>累计完成订单量</td><td class="num-cell">≥50单（部分≥100单）</td></tr>
+        <tr><td>24小时消息回复率</td><td class="num-cell">≥85%</td></tr>
+        <tr><td>接单率</td><td class="num-cell">≥90%</td></tr>
+        <tr><td>发货时效</td><td class="num-cell">24小时内上传单号</td></tr>
+        <tr><td>纠纷率</td><td class="num-cell">不得超标</td></tr>
+      </tbody>
+    </table>
+    <ul class="points">
+      <li>每周至少上新10款，配合折扣工具冲单</li>
+      <li>设置自动回复模板，每天固定时段处理消息</li>
+      <li>参加"新卖家训练营"获运营经理额外扶持</li>
+      <li>前3个月500单内免佣，优先推高毛利单品</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="icon">🏪</span>Lazada 绩效指标体系</div>
+    <ul class="points">
+      <li><strong>订单缺陷率（ODR）</strong>：退货/差评/取消比率保持低位</li>
+      <li><strong>发货时效</strong>：需在承诺时间内发货，否则降权</li>
+      <li><strong>商品评分</strong>：直接影响搜索排名，尽快积累评价</li>
+      <li><strong>客服响应率</strong>：平台要求及时回复</li>
+    </ul>
+    <p style="font-size:12px;font-weight:700;color:#555;margin-top:12px;margin-bottom:8px">新手期重点建议：</p>
+    <ul class="points">
+      <li>申请 LazMall 认证（有BOODUN授权则优先申请）</li>
+      <li>使用 LGS 官方物流，获得平台流量加权</li>
+      <li>商品信息填写完整，所有属性字段必填</li>
+      <li>积极申请参与 6.6、9.9 等大促活动</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 第八章 发货模式 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">8</div>
+    <div class="chapter-title">发货模式选择建议</div>
+  </div>
+  <div class="chapter-desc">FBA / 自发货 / 海外仓 — 骑行手套新手最优方案</div>
+</div>
+
+<div class="card">
+  <table>
+    <thead><tr><th>对比维度</th><th>FBA（亚马逊物流）</th><th>自发货/直邮</th><th>海外仓（第三方）</th></tr></thead>
+    <tbody>
+      <tr><td>配送时效</td><td class="num-cell">1–2天（Prime）</td><td>10–20天</td><td>1–3天（本地仓）</td></tr>
+      <tr><td>库存压力</td><td><span class="badge b-red">高，需提前备货</span></td><td><span class="badge b-green">极低，按单发货</span></td><td><span class="badge b-orange">中等</span></td></tr>
+      <tr><td>流量加权</td><td><span class="badge b-green">极高（Prime标签）</span></td><td><span class="badge b-red">低，无Prime</span></td><td><span class="badge b-green">东南亚高（本地发货标签）</span></td></tr>
+      <tr><td>配送费用（手套类）</td><td>$3.44–4.10/件（含燃油费）</td><td>国际小包$2–4（慢）/ DHL $8–15（快）</td><td>头程$2–4 + 尾程$1–3</td></tr>
+      <tr><td>退货处理</td><td>亚马逊全托管</td><td><span class="badge b-red">退回中国，成本极高</span></td><td>本地翻新，成本中等</td></tr>
+      <tr><td>适合平台</td><td>亚马逊</td><td>Shopee/Lazada 初期测款</td><td>Shopee/Lazada 成熟运营</td></tr>
+      <tr><td>初始资金门槛</td><td><span class="badge b-red">高</span></td><td><span class="badge b-green">极低</span></td><td><span class="badge b-orange">中等</span></td></tr>
+    </tbody>
+  </table>
+  <div class="tip tip-orange" style="margin-top:14px">⚠️ 东南亚2026年重要趋势："直发死、仓配生"——跨境直发商品搜索排名降低50%以上，海外仓商品曝光提升60%+；泰国已取消1500泰铢免税，直发综合税负超25%</div>
+</div>
+
+<div class="card">
+  <div class="card-title">新手推荐方案（分三阶段）</div>
+  <div class="roadmap">
+    <div class="rm-step">
+      <div class="rm-phase ph1">第一阶段 · 1–3个月</div>
+      <div class="rm-title">冷启动：低成本验证</div>
+      <div class="rm-desc">
+        <strong>亚马逊：</strong>直接选 FBA，首次备货 50–100双（货值约¥5,000–10,000 + 头程¥1,500–3,000）。Prime标签对新店起量至关重要，骑行手套体积小运费可控。<br><br>
+        <strong>Shopee 越南/泰国：</strong>使用跨境直邮（SLS官方物流），利用前3个月零佣金政策测款，找出最畅销颜色/尺码/款式，零库存零风险。<br><br>
+        <strong>Lazada：</strong>同步跨境直邮起步，准备LazMall申请材料。
+      </div>
+    </div>
+    <div class="rm-step">
+      <div class="rm-phase ph2">第二阶段 · 3–6个月</div>
+      <div class="rm-title">成长期：加大爆款备货</div>
+      <div class="rm-desc">
+        <strong>亚马逊：</strong>根据销售数据增加FBA库存，同时开启SP广告，申请Brand Registry并上A+页面，参与促销活动。<br><br>
+        <strong>Shopee/Lazada：</strong>将测款中的爆款（1–2个SKU）发往东南亚共享海外仓（泰国/越南覆盖），批量备货200–300双，获得"本地发货"流量加权。<br><br>
+        首批海外仓成本：头程海运约¥3,000–5,000。
+      </div>
+    </div>
+    <div class="rm-step">
+      <div class="rm-phase ph3">第三阶段 · 6个月后</div>
+      <div class="rm-title">成熟期：双线并行</div>
+      <div class="rm-desc">
+        亚马逊 FBA（美国）+ 东南亚共享海外仓（越南/泰国 Shopee+Lazada 一仓发多店）的双线运营模式。<br><br>
+        此时可考虑扩品至骑行锁鞋、骑行服等 BOODUN 其他产品线，利用已积累的店铺权重和评价体系快速引爆新品。<br><br>
+        <strong>资金规划参考：</strong>全阶段启动资金建议准备 ¥3–5万。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 第九章 总结 -->
+<div class="chapter">
+  <div class="chapter-header">
+    <div class="chapter-num">9</div>
+    <div class="chapter-title">总结与行动路径</div>
+  </div>
+</div>
+
+<div class="card" style="background:linear-gradient(135deg,#1a1a2e,#16213e);color:#fff;">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+    <div>
+      <p style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.9);margin-bottom:14px">三大市场机会总结</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:12px">
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🇺🇸 美国 Amazon</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.65)">竞争激烈但市场成熟，$17.99主力价位已验证；切入凝胶垫款（评价少、评分高）+ 解决尺码痛点是差异化关键</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:12px">
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🇻🇳 越南 Shopee</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.65)">BOODUN几乎零存在，市场年增11%+，免佣期测款零风险；夏季防晒款和轻薄半指是最佳入手产品</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:12px">
+          <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:4px">🇹🇭 泰国 Shopee</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.65)">消费力高于越南，2029年预计17%增速；品牌骑行手套THB 400–700区间竞争不激烈，BOODUN品牌背书是优势</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p style="font-size:14px;font-weight:700;color:rgba(255,255,255,0.9);margin-bottom:14px">新手最重要的5件事</p>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <div style="width:24px;height:24px;background:#e53935;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">1</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.8)"><strong style="color:#fff">注册顺序：</strong>先注册亚马逊品牌账户，同步申请Brand Registry，再注册Shopee</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <div style="width:24px;height:24px;background:#e53935;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">2</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.8)"><strong style="color:#fff">首选产品：</strong>凝胶垫半指款（美国）+ 夏季防晒半指款（越南/泰国），两款拿货成本均≤¥70</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <div style="width:24px;height:24px;background:#e53935;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">3</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.8)"><strong style="color:#fff">核心差异化：</strong>在每个listing主动说明尺码建议+清晰对照图，解决最集中痛点</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <div style="width:24px;height:24px;background:#e53935;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">4</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.8)"><strong style="color:#fff">东南亚策略：</strong>免佣期（3个月）直邮测款，找到爆款后再转海外仓备货</div>
+        </div>
+        <div style="display:flex;align-items:flex-start;gap:10px">
+          <div style="width:24px;height:24px;background:#e53935;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0">5</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.8)"><strong style="color:#fff">Lazada别忘了：</strong>佣金只有1–6%，远低于Shopee，有品牌授权申请LazMall竞争优势显著</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="footer">本报告基于 2026年4月29日 实时调研数据 · BOODUN（博顿）骑行手套跨境电商全景调研 · 供新手卖家参考使用</div>
+</body>
+</html>
